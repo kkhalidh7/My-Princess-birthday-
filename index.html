@@ -1,914 +1,1413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To My Beloved Enuye</title>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
-
-        body {
-            background-color: #0b0c10;
-            color: #c5c6c7;
-            font-family: Georgia, serif;
-            text-align: center;
-            padding: 20px;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* FLOATING BACKGROUND HEARTS */
-
-        .hearts-bg {
-            position: fixed;
-            inset: 0;
-            overflow: hidden;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .heart {
-            position: absolute;
-            bottom: -20px;
-            color: rgba(102, 252, 241, 0.2);
-            font-size: 20px;
-            animation: floatUp 6s linear forwards;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(0.8);
-                opacity: 0;
-            }
-            50% {
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(-100vh) scale(1.2);
-                opacity: 0;
-            }
-        }
-
-        /* HEART AND KISS CONFETTI */
-
-        .confetti-heart {
-            position: fixed;
-            z-index: 9999;
-            pointer-events: none;
-            animation: confettiFly var(--duration) ease-out forwards;
-            filter: drop-shadow(0 0 6px rgba(255, 64, 129, 0.7));
-            will-change: transform, opacity;
-        }
-
-        @keyframes confettiFly {
-            0% {
-                opacity: 1;
-                transform: translate(0, 0) scale(0.3) rotate(0deg);
-            }
-            50% {
-                opacity: 1;
-                transform: translate(var(--vx), var(--vy))
-                    scale(1.3) rotate(180deg);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(
-                    calc(var(--vx) * 1.2),
-                    calc(var(--vy) + 150px)
-                ) scale(0.8) rotate(360deg);
-            }
-        }
-
-        /* MAIN CONTAINER */
-
-        .container {
-            position: relative;
-            z-index: 2;
-            max-width: 600px;
-            width: 100%;
-            background: #1f2833;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
-            border: 1px solid #66fcf1;
-            transition: transform 0.5s ease-in-out;
-        }
-
-        .container.move-up {
-            transform: translateY(-10%);
-        }
-
-        /* PHOTO FRAME */
-
-        .photo-frame {
-            width: 100%;
-            max-height: 450px;
-            overflow: hidden;
-            border-radius: 10px;
-            border: 2px solid #66fcf1;
-            position: relative;
-            background: #0b0c10;
-            transition: opacity 1.5s ease, transform 1.5s ease;
-        }
-
-        .photo-frame.cinematic-fade {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-
-        .photo-frame::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(
-                circle,
-                rgba(255, 64, 129, 0.4) 0%,
-                rgba(11, 12, 16, 0.95) 80%
-            );
-            opacity: 0;
-            transition: opacity 1.5s ease;
-            pointer-events: none;
-            z-index: 5;
-        }
-
-        .photo-frame.cinematic-fade::after {
-            opacity: 1;
-        }
-
-        img {
-            width: 100%;
-            height: auto;
-            max-height: 450px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .cutting-cake img {
-            animation: cutCakeAnim 1.5s infinite ease-in-out;
-        }
-
-        @keyframes cutCakeAnim {
-            0% { transform: scale(1) rotate(0deg); }
-            25% { transform: scale(1.03) rotate(-1deg); }
-            50% {
-                transform: scale(1.05) rotate(0deg);
-                filter: brightness(1.2);
-            }
-            75% { transform: scale(1.03) rotate(1deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-
-        /* PUZZLE */
-
-        .puzzle-section {
-            margin-top: 20px;
-            background: rgba(11, 12, 16, 0.5);
-            border: 1px dashed #66fcf1;
-            padding: 15px;
-            border-radius: 10px;
-            transition: opacity 1s ease, transform 1s ease;
-        }
-
-        .puzzle-section.fade-out {
-            opacity: 0;
-            transform: scale(0.95);
-            pointer-events: none;
-        }
-
-        .puzzle-title {
-            color: #66fcf1;
-            font-size: 0.95em;
-            margin-bottom: 10px;
-            letter-spacing: 0.5px;
-            font-style: italic;
-        }
-
-        .puzzle-board {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            gap: 2px;
-            width: 240px;
-            height: 240px;
-            max-width: 100%;
-            margin: 0 auto 10px;
-            border: 2px solid #66fcf1;
-            border-radius: 6px;
-            background: #0b0c10;
-            overflow: hidden;
-            transition: border 0.3s ease, gap 0.3s ease;
-        }
-
-        /* ONE CLEAN PHOTO AFTER SOLVING */
-
-        .puzzle-board.solved-seamless {
-            border: none !important;
-            gap: 0 !important;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .puzzle-tile {
-            min-width: 0;
-            min-height: 0;
-            background-repeat: no-repeat;
-            background-size: 240px 240px;
-            cursor: pointer;
-            border: 1px solid rgba(102, 252, 241, 0.3);
-            transition: border 0.3s ease;
-        }
-
-        .puzzle-board.solved-seamless .puzzle-tile {
-            border: none !important;
-            border-radius: 0;
-        }
-
-        .puzzle-tile.empty {
-            background: #1f2833 !important;
-            border: 1px solid rgba(102, 252, 241, 0.5);
-            cursor: default;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 0.55em;
-            color: #66fcf1;
-            text-align: center;
-            padding: 2px;
-            line-height: 1.2;
-            font-style: italic;
-            box-shadow: inset 0 0 8px rgba(102, 252, 241, 0.2);
-        }
-
-        .puzzle-btn {
-            background: transparent;
-            color: #66fcf1;
-            border: 1px solid #66fcf1;
-            padding: 6px 15px;
-            font-size: 0.85em;
-            font-family: Georgia, serif;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .puzzle-btn:hover {
-            background: #66fcf1;
-            color: #0b0c10;
-        }
-
-        /* HEART-SHAPED PUZZLE MESSAGE */
-
-        #puzzleMessage {
-            display: none;
-            opacity: 0;
-            transform: translateY(15px);
-            transition: opacity 1.5s ease, transform 1.5s ease;
-            margin: 20px auto;
-            max-width: 440px;
-            background: radial-gradient(
-                circle at center,
-                rgba(31, 40, 51, 0.95),
-                rgba(11, 12, 16, 0.98)
-            );
-            border: 2px solid #ff4081;
-            border-radius: 25px;
-            padding: 30px 20px;
-            box-shadow: 0 0 30px rgba(255, 64, 129, 0.35);
-        }
-
-        #puzzleMessage.show-win {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .heart-shape-text {
-            font-family: 'Dancing Script', cursive;
-            font-size: 1.25em;
-            color: #ff4081;
-            line-height: 1.5;
-            font-weight: 700;
-            text-shadow: 0 0 12px rgba(255, 64, 129, 0.6);
-            text-align: center;
-        }
-
-        .line-1 { padding: 0 100px; }
-        .line-2 { padding: 0 65px; }
-        .line-3 { padding: 0 30px; }
-        .line-4 { padding: 0 10px; }
-        .line-5 { padding: 0; }
-        .line-6 { padding: 0 15px; }
-        .line-7 { padding: 0 35px; }
-        .line-8 { padding: 0 65px; }
-        .line-9 { padding: 0 100px; }
-
-        /* HEART COUNTDOWN */
-
-        .heart-countdown {
-            margin: 20px auto;
-            width: 220px;
-            height: 200px;
-            background: linear-gradient(135deg, #1f2833, #0b0c10);
-            position: relative;
-            transform: rotate(-45deg);
-            border: 2px solid #66fcf1;
-            box-shadow: 0 0 15px rgba(102, 252, 241, 0.3);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .heart-countdown::before,
-        .heart-countdown::after {
-            content: "";
-            position: absolute;
-            width: 220px;
-            height: 200px;
-            background: inherit;
-            border-radius: 50%;
-            border: 2px solid #66fcf1;
-        }
-
-        .heart-countdown::before {
-            top: -110px;
-            left: 0;
-            border-bottom: none;
-            border-right: none;
-        }
-
-        .heart-countdown::after {
-            left: 110px;
-            top: 0;
-            border-bottom: none;
-            border-left: none;
-        }
-
-        .countdown-inner {
-            position: absolute;
-            transform: rotate(45deg);
-            z-index: 5;
-            text-align: center;
-            width: 100px;
-        }
-
-        .countdown-title {
-            font-size: 0.8em;
-            color: #66fcf1;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        #timerDisplay {
-            font-size: 1em;
-            font-weight: bold;
-            color: #ffffff;
-            line-height: 1.4;
-        }
-
-        /* OPEN LETTER BUTTON */
-
-        .reveal-btn {
-            background-color: #66fcf1;
-            color: #0b0c10;
-            border: none;
-            padding: 12px 25px;
-            font-size: 1.1em;
-            font-family: Georgia, serif;
-            font-weight: bold;
-            border-radius: 25px;
-            cursor: pointer;
-            margin-top: 20px;
-            box-shadow: 0 4px 15px rgba(102, 252, 241, 0.4);
-            transition: all 0.3s;
-        }
-
-        .reveal-btn:hover {
-            background-color: #45a29e;
-            transform: scale(1.05);
-        }
-
-        /* BIRTHDAY LOVE LETTER */
-
-        .message-content {
-            display: none;
-            opacity: 0;
-            transform: translateY(15px);
-            transition: opacity 1.5s ease, transform 1.5s ease;
-            text-align: left;
-            margin-top: 25px;
-            position: relative;
-            z-index: 5;
-        }
-
-        .message-content.show {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        h1 {
-            color: #66fcf1;
-            font-size: 2em;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        p {
-            font-size: 1.1em;
-            line-height: 1.8;
-            color: #ffffff;
-            margin-bottom: 15px;
-        }
-
-        .old-arabic-style {
-            font-style: italic;
-            color: #b0bec5;
-            border-left: 3px solid #45a29e;
-            padding-left: 15px;
-            margin-bottom: 25px;
-            font-size: 1.2em;
-        }
-
-        .signature {
-            text-align: center;
-            color: #66fcf1;
-            font-style: italic;
-            font-size: 1.1em;
-            margin-top: 20px;
-            line-height: 1.6;
-            letter-spacing: 0.5px;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 500px) {
-            body {
-                padding: 10px;
-            }
-
-            .container {
-                padding: 18px;
-            }
-
-            .puzzle-board {
-                width: min(240px, 100%);
-                height: auto;
-                aspect-ratio: 1 / 1;
-            }
-
-            .puzzle-tile {
-                background-size: 240px 240px;
-            }
-
-            .heart-shape-text {
-                font-size: 1.05em;
-            }
-
-            .line-1 { padding: 0 65px; }
-            .line-2 { padding: 0 40px; }
-            .line-3 { padding: 0 18px; }
-            .line-4 { padding: 0 5px; }
-            .line-5 { padding: 0; }
-            .line-6 { padding: 0 10px; }
-            .line-7 { padding: 0 25px; }
-            .line-8 { padding: 0 45px; }
-            .line-9 { padding: 0 65px; }
-
-            #puzzleMessage {
-                padding: 25px 10px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .heart,
-            .confetti-heart,
-            .cutting-cake img {
-                animation-duration: 0.01ms !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>To My Beloved Enuye ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL DESIGN ================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0c10;
+    color: #c5c6c7;
+    font-family: Georgia, serif;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.hearts-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(102,252,241,0.2);
+    font-size: 20px;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(.8); opacity: 0; }
+    50% { opacity: .8; }
+    100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+}
+
+.confetti-heart {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    animation: confettiFly var(--duration) ease-out forwards;
+    filter: drop-shadow(0 0 6px rgba(255,64,129,.7));
+}
+
+@keyframes confettiFly {
+    0% {
+        opacity: 1;
+        transform: translate(0,0) scale(.3) rotate(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(var(--vx),var(--vy)) scale(1.3) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(var(--vx) * 1.2),calc(var(--vy) + 150px)) scale(.8) rotate(360deg);
+    }
+}
+
+/* ================= MAIN CARD ================= */
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    width: 100%;
+    background: #1f2833;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.6);
+    border: 1px solid #66fcf1;
+    transition: transform .5s ease;
+}
+
+.container.move-up {
+    transform: translateY(-5%);
+}
+
+/* ================= PHOTO ================= */
+
+.photo-frame {
+    width: 100%;
+    max-height: 450px;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid #66fcf1;
+    position: relative;
+    background: #0b0c10;
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.photo-frame.cinematic-fade {
+    opacity: 0;
+    transform: scale(.95);
+}
+
+.photo-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle,rgba(255,64,129,.4),rgba(11,12,16,.95) 80%);
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    pointer-events: none;
+}
+
+.photo-frame.cinematic-fade::after {
+    opacity: 1;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+    display: block;
+}
+
+.cutting-cake img {
+    animation: cutCakeAnim 1.5s infinite ease-in-out;
+}
+
+@keyframes cutCakeAnim {
+    0%,100% { transform: scale(1) rotate(0); }
+    25% { transform: scale(1.03) rotate(-1deg); }
+    50% { transform: scale(1.05); filter: brightness(1.2); }
+    75% { transform: scale(1.03) rotate(1deg); }
+}
+
+/* ================= BIRTHDAY GREETING ================= */
+
+#aysel-greeting {
+    color: #66fcf1;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8em;
+    margin: 15px 0 25px;
+}
+
+/* ================= CAKE CARD ================= */
+
+.bday-card {
+    max-width: 480px;
+    margin: 25px auto;
+    padding: 25px 20px;
+    text-align: center;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    color: #fff;
+}
+
+.bday-subtitle {
+    font-size: .95rem;
+    opacity: .9;
+    margin-bottom: 20px;
+}
+
+/* CAKE */
+
+.cake-stage {
+    position: relative;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.cake {
+    position: relative;
+    width: 160px;
+    height: 110px;
+}
+
+.plate {
+    width: 190px;
+    height: 10px;
+    background: #f8e5e5;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+    left: -15px;
+}
+
+.layer {
+    position: absolute;
+    width: 160px;
+    height: 32px;
+    border-radius: 8px;
+    background: #ff8fa3;
+    border-bottom: 4px solid #ff758f;
+}
+
+.layer-bottom { bottom: 10px; }
+
+.layer-middle {
+    bottom: 42px;
+    width: 140px;
+    left: 10px;
+    background: #ffb3c1;
+}
+
+.layer-top {
+    bottom: 74px;
+    width: 120px;
+    left: 20px;
+    background: #ffccd5;
+}
+
+.icing {
+    position: absolute;
+    bottom: 98px;
+    left: 20px;
+    width: 120px;
+    height: 12px;
+    background: #fff0f3;
+    border-radius: 8px 8px 4px 4px;
+}
+
+.candle {
+    position: absolute;
+    bottom: 108px;
+    left: 75px;
+    width: 10px;
+    height: 35px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff,#fff 4px,
+        #ff4d6d 4px,#ff4d6d 8px
+    );
+    border-radius: 3px;
+}
+
+.flame {
+    position: absolute;
+    top: -22px;
+    left: 1px;
+    width: 8px;
+    height: 18px;
+    background: radial-gradient(circle,#fff 20%,#ffbe0b 60%,#fb5607 100%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 15px #ffbe0b,0 0 30px #fb5607;
+    animation: flicker .6s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-2deg); }
+    to { transform: scale(1.1) rotate(2deg); }
+}
+
+.smoke {
+    display: none;
+    position: absolute;
+    top: -25px;
+    left: 2px;
+    width: 6px;
+    height: 20px;
+    background: rgba(255,255,255,.5);
+    border-radius: 50%;
+    filter: blur(3px);
+    animation: rise 1.5s forwards;
+}
+
+@keyframes rise {
+    0% { opacity: .8; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-30px) scale(2.5); }
+}
+
+.tap-hint {
+    font-size: .85rem;
+    margin-top: 12px;
+    color: #ffe5ec;
+}
+
+/* ================= WISH FORM ================= */
+
+.wish-container {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.wish-container h3 {
+    color: #ffb3c1;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6em;
+}
+
+#wish-input,
+#wish-name {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.12);
+    color: white;
+    font-family: Georgia,serif;
+    font-size: .95rem;
+    margin: 8px 0;
+}
+
+#wish-input {
+    resize: vertical;
+}
+
+#wish-input::placeholder,
+#wish-name::placeholder {
+    color: rgba(255,255,255,.75);
+}
+
+#send-wish-btn {
+    background: linear-gradient(135deg,#ff4d6d,#ff758f);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255,77,109,.4);
+    transition: transform .2s;
+}
+
+#send-wish-btn:hover {
+    transform: scale(1.05);
+}
+
+#send-wish-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#wish-sent-msg {
+    color: #66fcf1;
+    font-size: 1.1em;
+    padding: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ================= PUZZLE ================= */
+
+.puzzle-section {
+    margin-top: 20px;
+    background: rgba(11,12,16,.5);
+    border: 1px dashed #66fcf1;
+    padding: 15px;
+    border-radius: 10px;
+    transition: opacity 1s ease,transform 1s ease;
+}
+
+.puzzle-section.fade-out {
+    opacity: 0;
+    transform: scale(.95);
+    pointer-events: none;
+}
+
+.puzzle-title {
+    color: #66fcf1;
+    font-size: .95em;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: repeat(3,1fr);
+    gap: 2px;
+    width: 240px;
+    height: 240px;
+    max-width: 100%;
+    margin: 0 auto 10px;
+    border: 2px solid #66fcf1;
+    border-radius: 6px;
+    background: #0b0c10;
+    overflow: hidden;
+}
+
+.puzzle-board.solved-seamless {
+    border: none !important;
+    gap: 0 !important;
+    border-radius: 10px;
+}
+
+.puzzle-tile {
+    min-width: 0;
+    min-height: 0;
+    background-repeat: no-repeat;
+    background-size: 240px 240px;
+    cursor: pointer;
+    border: 1px solid rgba(102,252,241,.3);
+}
+
+.puzzle-board.solved-seamless .puzzle-tile {
+    border: none !important;
+}
+
+.puzzle-tile.empty {
+    background: #1f2833 !important;
+    border: 1px solid rgba(102,252,241,.5);
+    cursor: default;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: .55em;
+    color: #66fcf1;
+    text-align: center;
+    padding: 2px;
+}
+
+.puzzle-btn {
+    background: transparent;
+    color: #66fcf1;
+    border: 1px solid #66fcf1;
+    padding: 6px 15px;
+    font-size: .85em;
+    font-family: Georgia,serif;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.puzzle-btn:hover {
+    background: #66fcf1;
+    color: #0b0c10;
+}
+
+/* ================= HEART MESSAGE ================= */
+
+#puzzleMessage {
+    display: none;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.5s ease,transform 1.5s ease;
+    margin: 20px auto;
+    max-width: 440px;
+    background: radial-gradient(circle,rgba(31,40,51,.95),rgba(11,12,16,.98));
+    border: 2px solid #ff4081;
+    border-radius: 25px;
+    padding: 30px 20px;
+    box-shadow: 0 0 30px rgba(255,64,129,.35);
+}
+
+#puzzleMessage.show-win {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heart-shape-text {
+    font-family: 'Dancing Script',cursive;
+    font-size: 1.25em;
+    color: #ff4081;
+    line-height: 1.5;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(255,64,129,.6);
+}
+
+.line-1 { padding: 0 100px; }
+.line-2 { padding: 0 65px; }
+.line-3 { padding: 0 30px; }
+.line-4 { padding: 0 10px; }
+.line-5 { padding: 0; }
+.line-6 { padding: 0 15px; }
+.line-7 { padding: 0 35px; }
+.line-8 { padding: 0 65px; }
+.line-9 { padding: 0 100px; }
+
+/* ================= COUNTDOWN ================= */
+
+.heart-countdown {
+    margin: 35px auto;
+    width: 220px;
+    height: 200px;
+    background: linear-gradient(135deg,#1f2833,#0b0c10);
+    position: relative;
+    transform: rotate(-45deg);
+    border: 2px solid #66fcf1;
+    box-shadow: 0 0 15px rgba(102,252,241,.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart-countdown::before,
+.heart-countdown::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 200px;
+    background: inherit;
+    border-radius: 50%;
+    border: 2px solid #66fcf1;
+}
+
+.heart-countdown::before {
+    top: -110px;
+    left: 0;
+    border-bottom: none;
+    border-right: none;
+}
+
+.heart-countdown::after {
+    left: 110px;
+    top: 0;
+    border-bottom: none;
+    border-left: none;
+}
+
+.countdown-inner {
+    position: absolute;
+    transform: rotate(45deg);
+    z-index: 5;
+    text-align: center;
+    width: 110px;
+}
+
+.countdown-title {
+    font-size: .8em;
+    color: #66fcf1;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+#timerDisplay {
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    line-height: 1.4;
+}
+
+/* ================= LETTER ================= */
+
+.reveal-btn {
+    background: #66fcf1;
+    color: #0b0c10;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    font-family: Georgia,serif;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(102,252,241,.4);
+}
+
+.reveal-btn:hover {
+    background: #45a29e;
+    transform: scale(1.05);
+}
+
+.message-content {
+    display: none;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.5s ease,transform 1.5s ease;
+    text-align: left;
+    margin-top: 25px;
+    position: relative;
+    z-index: 5;
+}
+
+.message-content.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h1 {
+    color: #66fcf1;
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.old-arabic-style {
+    font-style: italic;
+    color: #b0bec5;
+    border-left: 3px solid #45a29e;
+    padding-left: 15px;
+    margin-bottom: 25px;
+    font-size: 1.2em;
+}
+
+.signature {
+    text-align: center;
+    color: #66fcf1;
+    font-style: italic;
+    font-size: 1.1em;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:500px) {
+    body { padding: 10px; }
+
+    .container { padding: 18px; }
+
+    .puzzle-board {
+        width: min(240px,100%);
+        height: auto;
+        aspect-ratio: 1/1;
+    }
+
+    .puzzle-tile { background-size: 240px 240px; }
+
+    .heart-shape-text { font-size: 1.05em; }
+
+    .line-1 { padding: 0 65px; }
+    .line-2 { padding: 0 40px; }
+    .line-3 { padding: 0 18px; }
+    .line-4 { padding: 0 5px; }
+    .line-5 { padding: 0; }
+    .line-6 { padding: 0 10px; }
+    .line-7 { padding: 0 25px; }
+    .line-8 { padding: 0 45px; }
+    .line-9 { padding: 0 65px; }
+
+    #puzzleMessage { padding: 25px 10px; }
+    .heart-countdown { transform: rotate(-45deg) scale(.85); }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .heart,.confetti-heart,.cutting-cake img,.flame {
+        animation-duration: .01ms !important;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- FLOATING BACKGROUND HEARTS -->
-    <div class="hearts-bg" id="heartsBg"></div>
+<div class="hearts-bg" id="heartsBg"></div>
 
-    <div class="container" id="cardContainer">
+<div class="container" id="cardContainer">
 
-        <!-- PHOTO FRAME -->
-        <div class="photo-frame" id="photoFrame">
-            <img id="mainPhoto" src="" alt="Enuye">
+    <!-- BIRTHDAY GREETING: ONLY JULY 22 -->
+
+    <div id="aysel-greeting" class="hidden">
+        Happy Birthday, My Love! ❤️
+    </div>
+
+    <!-- MAIN PHOTO -->
+
+    <div class="photo-frame" id="photoFrame">
+        <img id="mainPhoto" src="" alt="Enuye">
+    </div>
+
+    <!-- BIRTHDAY CAKE AND WISH FORM: ONLY JULY 22 -->
+
+    <div class="bday-card hidden" id="birthdaySection">
+
+        <h2 style="color:#ffb3c1;font-family:'Dancing Script',cursive;font-size:2em;">
+            A Cake Made Just For You 🎂
+        </h2>
+
+        <div class="bday-subtitle">
+            Make a wish, my beautiful girl. ✨
         </div>
 
-        <!-- SLIDING PICTURE PUZZLE -->
-        <div class="puzzle-section" id="puzzleSection">
-            <div class="puzzle-title" id="puzzleTitle">
-                A beautiful moment, waiting to be whole. 🌸
-            </div>
+        <div class="cake-stage"
+             id="cakeStage"
+             role="button"
+             tabindex="0"
+             aria-label="Blow out the birthday candle"
+             onclick="blowCandle()"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();blowCandle();}">
 
-            <div class="puzzle-board" id="puzzleBoard"></div>
+            <div class="cake">
+                <div class="plate"></div>
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top"></div>
+                <div class="icing"></div>
 
-            <button class="puzzle-btn" onclick="shufflePuzzle()">
-                Shuffle Puzzle
-            </button>
-        </div>
-
-        <!-- ROMANTIC HEART-SHAPED REVEAL -->
-        <div id="puzzleMessage">
-            <div class="heart-shape-text">
-                <div class="line-1">And there she is</div>
-                <div class="line-2">the one my heart has</div>
-                <div class="line-3">always been looking for ❤️</div>
-                <div class="line-4">my piece of heaven</div>
-                <div class="line-5">I never want to lose</div>
-                <div class="line-6">the beautiful part</div>
-                <div class="line-7">of my life 💖</div>
-                <div class="line-8">my world</div>
-                <div class="line-9">❤️</div>
-            </div>
-        </div>
-
-        <!-- HEART-SHAPED COUNTDOWN -->
-        <div class="heart-countdown">
-            <div class="countdown-inner">
-                <div class="countdown-title" id="countdownTitle">
-                    Next Birthday
+                <div class="candle">
+                    <div class="flame" id="candle-flame"></div>
+                    <div class="smoke" id="candle-smoke"></div>
                 </div>
-                <div id="timerDisplay">Loading...</div>
             </div>
+
         </div>
 
-        <button class="reveal-btn" id="revealBtn" onclick="revealMessage()">
-            Tap to Open My Heart ✨
-        </button>
+        <div class="tap-hint" id="candle-instruction">
+            Tap the candle to blow it out 🕯️
+        </div>
 
-        <!-- YOUR ORIGINAL LOVE LETTER -->
-        <div class="message-content" id="messageContent">
-            <h1>To My Beloved Enuye</h1>
+        <!-- WISH FORM -->
 
-            <div class="old-arabic-style">
-                "In the garden of my life, you are the rarest bloom that ever graced my soul. Before you, my world was silent; with you, every beat of my heart is a celebration of your existence."
+        <div class="wish-container">
+
+            <h3>What's Your Birthday Wish? 💖</h3>
+
+            <p style="font-size:.9em;color:#ffe5ec;">
+                I want to know what's in your heart.
+            </p>
+
+            <form id="wish-form"
+                  action="https://formspree.io/f/YOUR_FORM_ID"
+                  method="POST">
+
+                <input
+                    type="text"
+                    name="name"
+                    id="wish-name"
+                    placeholder="Your name"
+                    required
+                >
+
+                <textarea
+                    id="wish-input"
+                    name="birthday_wish"
+                    rows="4"
+                    placeholder="Write your beautiful birthday wish here..."
+                    required
+                ></textarea>
+
+                <button type="submit" id="send-wish-btn">
+                    Send Your Wish 💌
+                </button>
+
+            </form>
+
+            <div id="wish-sent-msg" class="hidden">
+                Your wish has been sent! ❤️
+                <br>
+                May all your beautiful wishes come true. ✨
             </div>
 
-            <p>
-                Happy birthday enu to the gurl who hold my entire heart
-                everyday with you feels like a special gift zare gn it's
-                more special bc its ur special day.
-            </p>
-
-            <p>
-                I truly wish we were close right now so I could shower you
-                with surprise gifts to give back even a fraction of the
-                happiness you bring me every single day just by talking to me
-                I promise you enu inshallah like the day will come when all
-                of these quiet wishes become our reality.
-            </p>
-
-            <p style="text-align: center; font-weight: bold; color: #66fcf1; margin-top: 25px;">
-                I love you today, tomorrow, and every day for the rest of my life ♥️♥️♥️😘
-            </p>
-
-            <div class="signature">
-                Forever yours, Khalid ❤️
+            <div id="wish-error" class="hidden" style="color:#ff8fa3;margin-top:12px;">
+                Something went wrong. Please try again. ❤️
             </div>
+
         </div>
 
     </div>
 
-    <script>
-        let selectedPhoto = "";
-        let isPuzzleSolved = false;
-        let confettiPlayed = false;
+    <!-- SLIDING PUZZLE -->
 
-        const boardState = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-        const winningState = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    <div class="puzzle-section" id="puzzleSection">
 
-        /* LOAD A RANDOM PHOTO */
+        <div class="puzzle-title" id="puzzleTitle">
+            A beautiful moment, waiting to be whole. 🌸
+        </div>
 
-        function loadValidPhoto() {
-            const randomNumber = Math.floor(Math.random() * 3) + 1;
+        <div class="puzzle-board" id="puzzleBoard"></div>
 
-            const candidates = [
-                `enuye${randomNumber}.jpg`,
-                `enuye${randomNumber}.JPG`,
-                `enuye${randomNumber}.jpeg`
-            ];
+        <button class="puzzle-btn" onclick="shufflePuzzle()">
+            Shuffle Puzzle
+        </button>
 
-            let index = 0;
+    </div>
 
-            function tryNext() {
-                if (index >= candidates.length) {
-                    document.getElementById("puzzleTitle").textContent =
-                        "Please check that your photos are in the same folder as index.html.";
-                    return;
-                }
+    <!-- HEART MESSAGE -->
 
-                const candidate = candidates[index];
-                const imgTest = new Image();
+    <div id="puzzleMessage">
 
-                imgTest.onload = function () {
-                    selectedPhoto = candidate;
-                    document.getElementById("mainPhoto").src = selectedPhoto;
-                    shufflePuzzle();
-                };
+        <div class="heart-shape-text">
+            <div class="line-1">And there she is</div>
+            <div class="line-2">the one my heart has</div>
+            <div class="line-3">always been looking for ❤️</div>
+            <div class="line-4">my piece of heaven</div>
+            <div class="line-5">I never want to lose</div>
+            <div class="line-6">the beautiful part</div>
+            <div class="line-7">of my life 💖</div>
+            <div class="line-8">my world</div>
+            <div class="line-9">❤️</div>
+        </div>
 
-                imgTest.onerror = function () {
-                    index++;
-                    tryNext();
-                };
+    </div>
 
-                imgTest.src = candidate;
+    <!-- COUNTDOWN: HIDDEN ON JULY 22 -->
+
+    <div class="heart-countdown" id="countdownSection">
+
+        <div class="countdown-inner">
+
+            <div class="countdown-title" id="countdownTitle">
+                Until July 22
+            </div>
+
+            <div id="timerDisplay">
+                Loading...
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- OPEN LETTER -->
+
+    <button class="reveal-btn" id="revealBtn" onclick="revealMessage()">
+        Tap to Open My Heart ✨
+    </button>
+
+    <!-- ORIGINAL LOVE LETTER -->
+
+    <div class="message-content" id="messageContent">
+
+        <h1>To My Beloved Enuye ❤️</h1>
+
+        <div class="old-arabic-style">
+            "In the garden of my life, you are the rarest bloom that ever graced my soul. Before you, my world was silent; with you, every beat of my heart is a celebration of your existence."
+        </div>
+
+        <p>
+            Happy birthday enu to the gurl who hold my entire heart
+            everyday with you feels like a special gift zare gn it's
+            more special bc its ur special day.
+        </p>
+
+        <p>
+            I truly wish we were close right now so I could shower you
+            with surprise gifts to give back even a fraction of the
+            happiness you bring me every single day just by talking to me.
+            I promise you enu inshallah like the day will come when all
+            of these quiet wishes become our reality.
+        </p>
+
+        <p style="text-align:center;font-weight:bold;color:#66fcf1;margin-top:25px;">
+            I love you today, tomorrow, and every day for the rest of my life ♥️♥️♥️😘
+        </p>
+
+        <div class="signature">
+            Forever yours, Khalid ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ================= BIRTHDAY DATE ================= */
+
+// July is month 6 because JavaScript starts counting from 0.
+// The birthday uses the visitor's local calendar date.
+
+const BIRTHDAY_MONTH = 6;
+const BIRTHDAY_DAY = 22;
+
+
+/* ================= CANDLE ================= */
+
+let candleBlown = false;
+
+function blowCandle() {
+
+    if (candleBlown) return;
+
+    candleBlown = true;
+
+    const flame = document.getElementById("candle-flame");
+    const smoke = document.getElementById("candle-smoke");
+    const hint = document.getElementById("candle-instruction");
+
+    flame.style.display = "none";
+    smoke.style.display = "block";
+
+    hint.innerText =
+        "🎉 Happy Birthday Enuye! Now write your wish below 💖";
+
+    triggerConfetti();
+
+}
+
+
+/* ================= WISH FORM ================= */
+
+const wishForm = document.getElementById("wish-form");
+
+wishForm.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const sendButton = document.getElementById("send-wish-btn");
+    const errorMessage = document.getElementById("wish-error");
+
+    errorMessage.classList.add("hidden");
+
+    if (wishForm.action.includes("YOUR_FORM_ID")) {
+        errorMessage.innerText =
+            "The wish form needs to be connected before it can send messages.";
+        errorMessage.classList.remove("hidden");
+        return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.innerText = "Sending... 💌";
+
+    try {
+
+        const response = await fetch(wishForm.action, {
+            method: "POST",
+            body: new FormData(wishForm),
+            headers: {
+                "Accept": "application/json"
             }
+        });
 
-            tryNext();
+        if (response.ok) {
+
+            wishForm.classList.add("hidden");
+
+            document.getElementById("wish-sent-msg")
+                .classList.remove("hidden");
+
+            triggerConfetti();
+
+        } else {
+
+            throw new Error("Sending failed");
+
         }
 
-        /* DRAW THE PUZZLE */
+    } catch(error) {
 
-        function initPuzzle() {
-            const board = document.getElementById("puzzleBoard");
+        errorMessage.innerText =
+            "Oops! Please try sending your wish again. ❤️";
 
-            board.innerHTML = "";
+        errorMessage.classList.remove("hidden");
 
-            boardState.forEach((tileIndex, currentPosition) => {
-                const tile = document.createElement("div");
-                tile.className = "puzzle-tile";
+        sendButton.disabled = false;
+        sendButton.innerText = "Send Your Wish 💌";
 
-                if (tileIndex === 8 && !isPuzzleSolved) {
-                    tile.classList.add("empty");
-                    tile.textContent = "I love you 😘💓";
-                } else {
-                    const row = Math.floor(tileIndex / 3);
-                    const col = tileIndex % 3;
+    }
 
-                    tile.style.backgroundImage = `url("${selectedPhoto}")`;
-                    tile.style.backgroundSize = "240px 240px";
-                    tile.style.backgroundPosition =
-                        `-${col * 80}px -${row * 80}px`;
-                }
+});
 
-                if (!isPuzzleSolved) {
-                    tile.addEventListener("click", () => {
-                        moveTile(currentPosition);
-                    });
-                }
 
-                board.appendChild(tile);
-            });
-        }
+/* ================= PUZZLE ================= */
 
-        /* MOVE A TILE */
+let selectedPhoto = "";
+let isPuzzleSolved = false;
+let confettiPlayed = false;
 
-        function moveTile(position) {
-            if (isPuzzleSolved) return;
+const boardState = [0,1,2,3,4,5,6,7,8];
+const winningState = [0,1,2,3,4,5,6,7,8];
 
-            const emptyPosition = boardState.indexOf(8);
 
-            const row = Math.floor(position / 3);
-            const col = position % 3;
+/* LOAD PHOTO */
 
-            const emptyRow = Math.floor(emptyPosition / 3);
-            const emptyCol = emptyPosition % 3;
+function loadValidPhoto() {
 
-            const isAdjacent =
-                Math.abs(row - emptyRow) + Math.abs(col - emptyCol) === 1;
+    const randomNumber = Math.floor(Math.random()*3)+1;
 
-            if (isAdjacent) {
-                [boardState[emptyPosition], boardState[position]] =
-                    [boardState[position], boardState[emptyPosition]];
+    const candidates = [
+        `enuye${randomNumber}.jpg`,
+        `enuye${randomNumber}.JPG`,
+        `enuye${randomNumber}.jpeg`
+    ];
 
-                initPuzzle();
-                checkWin();
-            }
-        }
+    let index = 0;
 
-        /* SHUFFLE THE PUZZLE */
+    function tryNext() {
 
-        function shufflePuzzle() {
-            isPuzzleSolved = false;
-            confettiPlayed = false;
-
-            const message = document.getElementById("puzzleMessage");
-            const board = document.getElementById("puzzleBoard");
-            const photoFrame = document.getElementById("photoFrame");
-            const puzzleSection = document.getElementById("puzzleSection");
-
-            message.classList.remove("show-win");
-            board.classList.remove("solved-seamless");
-            photoFrame.classList.remove("cinematic-fade", "cutting-cake");
-
-            puzzleSection.classList.remove("fade-out");
-            puzzleSection.style.opacity = "1";
-            puzzleSection.style.transform = "scale(1)";
-            puzzleSection.style.pointerEvents = "auto";
+        if (index >= candidates.length) {
 
             document.getElementById("puzzleTitle").textContent =
-                "A beautiful moment, waiting to be whole. 🌸";
+                "Please check that your photos are in the same folder as index.html.";
 
-            for (let i = 0; i < 100; i++) {
-                const emptyPosition = boardState.indexOf(8);
-                const validMoves = [];
-
-                const row = Math.floor(emptyPosition / 3);
-                const col = emptyPosition % 3;
-
-                if (row > 0) validMoves.push(emptyPosition - 3);
-                if (row < 2) validMoves.push(emptyPosition + 3);
-                if (col > 0) validMoves.push(emptyPosition - 1);
-                if (col < 2) validMoves.push(emptyPosition + 1);
-
-                const randomPosition =
-                    validMoves[Math.floor(Math.random() * validMoves.length)];
-
-                [boardState[emptyPosition], boardState[randomPosition]] =
-                    [boardState[randomPosition], boardState[emptyPosition]];
-            }
-
-            initPuzzle();
+            return;
         }
 
-        /* HEART AND KISS CONFETTI */
+        const candidate = candidates[index];
+        const imgTest = new Image();
 
-        function triggerConfetti() {
-            const icons = ['❤️', '😘', '💖', '💕', '💋', '✨'];
-            const totalParticles = 65;
+        imgTest.onload = function() {
 
-            for (let i = 0; i < totalParticles; i++) {
-                const particle = document.createElement("span");
+            selectedPhoto = candidate;
 
-                particle.className = "confetti-heart";
-                particle.textContent =
-                    icons[Math.floor(Math.random() * icons.length)];
+            document.getElementById("mainPhoto").src = selectedPhoto;
 
-                particle.style.left = (Math.random() * 100) + "vw";
-                particle.style.top = (Math.random() * 55 + 15) + "vh";
+            shufflePuzzle();
 
-                const vx = (Math.random() * 400 - 200) + "px";
-                const vy = -(Math.random() * 300 + 80) + "px";
-                const duration = (Math.random() * 1.5 + 2) + "s";
+        };
 
-                particle.style.setProperty("--vx", vx);
-                particle.style.setProperty("--vy", vy);
-                particle.style.setProperty("--duration", duration);
+        imgTest.onerror = function() {
 
-                particle.style.fontSize =
-                    (Math.random() * 18 + 18) + "px";
+            index++;
+            tryNext();
 
-                document.body.appendChild(particle);
+        };
 
-                setTimeout(() => particle.remove(), 4000);
-            }
+        imgTest.src = candidate;
+
+    }
+
+    tryNext();
+
+}
+
+
+/* DRAW PUZZLE */
+
+function initPuzzle() {
+
+    const board = document.getElementById("puzzleBoard");
+
+    board.innerHTML = "";
+
+    boardState.forEach((tileIndex,currentPosition) => {
+
+        const tile = document.createElement("div");
+
+        tile.className = "puzzle-tile";
+
+        if (tileIndex === 8 && !isPuzzleSolved) {
+
+            tile.classList.add("empty");
+            tile.textContent = "I love you 😘💓";
+
+        } else {
+
+            const row = Math.floor(tileIndex/3);
+            const col = tileIndex%3;
+
+            tile.style.backgroundImage = `url("${selectedPhoto}")`;
+            tile.style.backgroundSize = "240px 240px";
+
+            tile.style.backgroundPosition =
+                `-${col*80}px -${row*80}px`;
+
         }
 
-        /* CHECK WHETHER THE PUZZLE IS SOLVED */
+        if (!isPuzzleSolved) {
 
-        function checkWin() {
-            const isWon = boardState.every(
-                (value, index) => value === winningState[index]
+            tile.addEventListener("click",() => {
+                moveTile(currentPosition);
+            });
+
+        }
+
+        board.appendChild(tile);
+
+    });
+
+}
+
+
+/* MOVE TILE */
+
+function moveTile(position) {
+
+    if (isPuzzleSolved) return;
+
+    const emptyPosition = boardState.indexOf(8);
+
+    const row = Math.floor(position/3);
+    const col = position%3;
+
+    const emptyRow = Math.floor(emptyPosition/3);
+    const emptyCol = emptyPosition%3;
+
+    const isAdjacent =
+        Math.abs(row-emptyRow)+Math.abs(col-emptyCol)===1;
+
+    if (isAdjacent) {
+
+        [boardState[emptyPosition],boardState[position]] =
+        [boardState[position],boardState[emptyPosition]];
+
+        initPuzzle();
+        checkWin();
+
+    }
+
+}
+
+
+/* SHUFFLE */
+
+function shufflePuzzle() {
+
+    isPuzzleSolved = false;
+    confettiPlayed = false;
+
+    const message = document.getElementById("puzzleMessage");
+    const board = document.getElementById("puzzleBoard");
+    const photoFrame = document.getElementById("photoFrame");
+    const puzzleSection = document.getElementById("puzzleSection");
+
+    message.classList.remove("show-win");
+    board.classList.remove("solved-seamless");
+
+    photoFrame.classList.remove("cinematic-fade","cutting-cake");
+
+    puzzleSection.classList.remove("fade-out");
+
+    puzzleSection.style.opacity = "1";
+    puzzleSection.style.transform = "scale(1)";
+    puzzleSection.style.pointerEvents = "auto";
+
+    puzzleSection.querySelector(".puzzle-btn").style.display = "inline-block";
+
+    document.getElementById("puzzleTitle").textContent =
+        "A beautiful moment, waiting to be whole. 🌸";
+
+    boardState.splice(0,boardState.length,...winningState);
+
+    for (let i=0;i<100;i++) {
+
+        const emptyPosition = boardState.indexOf(8);
+        const validMoves = [];
+
+        const row = Math.floor(emptyPosition/3);
+        const col = emptyPosition%3;
+
+        if (row>0) validMoves.push(emptyPosition-3);
+        if (row<2) validMoves.push(emptyPosition+3);
+        if (col>0) validMoves.push(emptyPosition-1);
+        if (col<2) validMoves.push(emptyPosition+1);
+
+        const randomPosition =
+            validMoves[Math.floor(Math.random()*validMoves.length)];
+
+        [boardState[emptyPosition],boardState[randomPosition]] =
+        [boardState[randomPosition],boardState[emptyPosition]];
+
+    }
+
+    initPuzzle();
+
+}
+
+
+/* ================= CONFETTI ================= */
+
+function triggerConfetti() {
+
+    const icons = ["❤️","😘","💖","💕","💋","✨"];
+
+    const totalParticles = 65;
+
+    for (let i=0;i<totalParticles;i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "confetti-heart";
+
+        particle.textContent =
+            icons[Math.floor(Math.random()*icons.length)];
+
+        particle.style.left = Math.random()*100+"vw";
+        particle.style.top = (Math.random()*55+15)+"vh";
+
+        const vx = (Math.random()*400-200)+"px";
+        const vy = -(Math.random()*300+80)+"px";
+        const duration = (Math.random()*1.5+2)+"s";
+
+        particle.style.setProperty("--vx",vx);
+        particle.style.setProperty("--vy",vy);
+        particle.style.setProperty("--duration",duration);
+
+        particle.style.fontSize =
+            (Math.random()*18+18)+"px";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(),4000);
+
+    }
+
+}
+
+
+/* ================= CHECK WIN ================= */
+
+function checkWin() {
+
+    const isWon = boardState.every(
+        (value,index) => value===winningState[index]
+    );
+
+    if (!isWon || isPuzzleSolved) return;
+
+    isPuzzleSolved = true;
+
+    initPuzzle();
+
+    const board = document.getElementById("puzzleBoard");
+    const puzzleSection = document.getElementById("puzzleSection");
+    const photoFrame = document.getElementById("photoFrame");
+    const message = document.getElementById("puzzleMessage");
+
+    board.classList.add("solved-seamless");
+
+    puzzleSection.querySelector(".puzzle-btn").style.display = "none";
+
+    if (!confettiPlayed) {
+
+        confettiPlayed = true;
+        triggerConfetti();
+
+    }
+
+    setTimeout(() => {
+
+        photoFrame.classList.add("cinematic-fade");
+        puzzleSection.classList.add("fade-out");
+
+        setTimeout(() => {
+
+            message.classList.add("show-win");
+
+            message.scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+
+        },1200);
+
+    },3000);
+
+}
+
+
+/* ================= START PUZZLE ================= */
+
+loadValidPhoto();
+
+
+/* ================= FLOATING HEARTS ================= */
+
+function createHeart() {
+
+    const background = document.getElementById("heartsBg");
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.textContent = "❤️";
+
+    heart.style.left = Math.random()*100+"vw";
+
+    const duration = Math.random()*3+4;
+
+    heart.style.animationDuration = duration+"s";
+
+    background.appendChild(heart);
+
+    setTimeout(() => heart.remove(),6000);
+
+}
+
+setInterval(createHeart,400);
+
+
+/* ================= BIRTHDAY COUNTDOWN ================= */
+
+function updateCountdown() {
+
+    const now = new Date();
+
+    const isBirthday =
+        now.getMonth() === BIRTHDAY_MONTH &&
+        now.getDate() === BIRTHDAY_DAY;
+
+    const greeting = document.getElementById("aysel-greeting");
+    const birthdaySection = document.getElementById("birthdaySection");
+    const countdownSection = document.getElementById("countdownSection");
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const countdownTitle = document.getElementById("countdownTitle");
+
+    if (isBirthday) {
+
+        // BIRTHDAY MODE: July 22, all day
+
+        greeting.classList.remove("hidden");
+        birthdaySection.classList.remove("hidden");
+        countdownSection.classList.add("hidden");
+
+        const hour = now.getHours();
+
+        if (hour < 12) {
+            greeting.innerText =
+                "Good Morning, Birthday Girl Enuye! ☀️🎂";
+        }
+        else if (hour < 18) {
+            greeting.innerText =
+                "Happy Birthday Afternoon, My Enuye! 🌸✨";
+        }
+        else {
+            greeting.innerText =
+                "Happy Birthday Night, My Love Enuye! 🌙💖";
+        }
+
+    } else {
+
+        // NORMAL MODE: Before and after July 22
+
+        greeting.classList.add("hidden");
+        birthdaySection.classList.add("hidden");
+        countdownSection.classList.remove("hidden");
+
+        let birthday = new Date(
+            now.getFullYear(),
+            BIRTHDAY_MONTH,
+            BIRTHDAY_DAY,
+            0,0,0
+        );
+
+        if (now >= birthday) {
+
+            birthday = new Date(
+                now.getFullYear()+1,
+                BIRTHDAY_MONTH,
+                BIRTHDAY_DAY,
+                0,0,0
             );
 
-            if (!isWon || isPuzzleSolved) return;
-
-            isPuzzleSolved = true;
-
-            /* Render all nine photo pieces, with no lines. */
-            initPuzzle();
-
-            const board = document.getElementById("puzzleBoard");
-            const puzzleSection = document.getElementById("puzzleSection");
-            const photoFrame = document.getElementById("photoFrame");
-            const message = document.getElementById("puzzleMessage");
-
-            board.classList.add("solved-seamless");
-
-            /* Hide the shuffle button after success. */
-            puzzleSection.querySelector(".puzzle-btn").style.display = "none";
-
-            /* Fire confetti once for this completed puzzle. */
-            if (!confettiPlayed) {
-                confettiPlayed = true;
-                triggerConfetti();
-            }
-
-            /*
-              Keep the completed photo visible for 3 seconds.
-              Then fade out the puzzle and top photo, and reveal
-              the romantic heart-shaped message.
-            */
-            setTimeout(() => {
-                photoFrame.classList.add("cinematic-fade");
-                puzzleSection.classList.add("fade-out");
-
-                setTimeout(() => {
-                    message.classList.add("show-win");
-                    message.scrollIntoView({
-                        behavior: "smooth",
-                        block: "center"
-                    });
-                }, 1200);
-
-            }, 3000);
         }
 
-        /* START THE PUZZLE */
+        const difference = birthday - now;
 
-        loadValidPhoto();
+        const days = Math.floor(
+            difference/(1000*60*60*24)
+        );
 
-        /* FLOATING BACKGROUND HEARTS */
+        const hours = Math.floor(
+            (difference/(1000*60*60))%24
+        );
 
-        function createHeart() {
-            const background = document.getElementById("heartsBg");
-            const heart = document.createElement("div");
+        const minutes = Math.floor(
+            (difference/(1000*60))%60
+        );
 
-            heart.classList.add("heart");
-            heart.textContent = "❤️";
-            heart.style.left = Math.random() * 100 + "vw";
+        const seconds = Math.floor(
+            (difference/1000)%60
+        );
 
-            const duration = Math.random() * 3 + 4;
-            heart.style.animationDuration = duration + "s";
+        countdownTitle.textContent = "Until July 22";
 
-            background.appendChild(heart);
+        timerDisplay.textContent =
+            `${days}d ${hours}h ${minutes}m ${seconds}s`;
 
-            setTimeout(() => heart.remove(), 6000);
-        }
+    }
 
-        setInterval(createHeart, 400);
+}
 
-        /* LIVE COUNTDOWN TO JULY 22 */
+updateCountdown();
 
-        function updateCountdown() {
-            const now = new Date();
+setInterval(updateCountdown,1000);
 
-            let year = now.getFullYear();
-            let birthday = new Date(year, 6, 22);
 
-            if (now > birthday && !(
-                now.getMonth() === 6 && now.getDate() === 22
-            )) {
-                birthday = new Date(year + 1, 6, 22);
-            }
+/* ================= OPEN LOVE LETTER ================= */
 
-            const difference = birthday - now;
+function revealMessage() {
 
-            const days = Math.floor(
-                difference / (1000 * 60 * 60 * 24)
-            );
+    const container = document.getElementById("cardContainer");
 
-            const hours = Math.floor(
-                (difference / (1000 * 60 * 60)) % 24
-            );
+    const message = document.getElementById("messageContent");
 
-            const minutes = Math.floor(
-                (difference / (1000 * 60)) % 60
-            );
+    const button = document.getElementById("revealBtn");
 
-            const timerDisplay = document.getElementById("timerDisplay");
-            const countdownTitle = document.getElementById("countdownTitle");
-            const photoFrame = document.getElementById("photoFrame");
+    container.classList.add("move-up");
 
-            if (now.getMonth() === 6 && now.getDate() === 22) {
-                countdownTitle.textContent = "IT'S TODAY!";
-                timerDisplay.textContent = "🥳🎂🎉";
-                photoFrame.classList.add("cutting-cake");
-            } else {
-                countdownTitle.textContent = "Until July 22";
-                timerDisplay.textContent =
-                    `${days}d ${hours}h ${minutes}m`;
+    button.style.display = "none";
 
-                photoFrame.classList.remove("cutting-cake");
-            }
-        }
+    setTimeout(() => {
 
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+        message.classList.add("show");
 
-        /* OPEN THE BIRTHDAY LETTER */
+        message.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
 
-        function revealMessage() {
-            const container = document.getElementById("cardContainer");
-            const message = document.getElementById("messageContent");
-            const button = document.getElementById("revealBtn");
+    },800);
 
-            container.classList.add("move-up");
-            button.style.display = "none";
+}
 
-            setTimeout(() => {
-                message.classList.add("show");
-                message.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }, 800);
-        }
-    </script>
+</script>
 
 </body>
 </html>
