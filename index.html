@@ -491,6 +491,44 @@ img {
 .line-8 { padding: 0 65px; }
 .line-9 { padding: 0 100px; }
 
+/* NEW: BIG LOVE MESSAGE AFTER PUZZLE */
+
+.love-you-reveal {
+    margin: 30px auto 5px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 9vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #66fcf1;
+    text-align: center;
+    opacity: 0;
+    transform: scale(.7);
+    text-shadow:
+        0 0 10px rgba(102,252,241,.7),
+        0 0 25px rgba(102,252,241,.5),
+        0 0 45px rgba(102,252,241,.3);
+}
+
+#puzzleMessage.show-win .love-you-reveal {
+    animation: loveReveal 1.5s ease forwards;
+    animation-delay: .7s;
+}
+
+@keyframes loveReveal {
+    0% {
+        opacity: 0;
+        transform: scale(.7);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 /* ================= COUNTDOWN ================= */
 
 .heart-countdown {
@@ -652,7 +690,14 @@ p {
     .line-9 { padding: 0 65px; }
 
     #puzzleMessage { padding: 25px 10px; }
-    .heart-countdown { transform: rotate(-45deg) scale(.85); }
+
+    .love-you-reveal {
+        font-size: clamp(2.3rem, 10vw, 3.5rem);
+    }
+
+    .heart-countdown {
+        transform: rotate(-45deg) scale(.85);
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -787,7 +832,7 @@ p {
 
     </div>
 
-    <!-- HEART MESSAGE -->
+    <!-- HEART MESSAGE + NEW LOVE MESSAGE -->
 
     <div id="puzzleMessage">
 
@@ -802,6 +847,12 @@ p {
             <div class="line-8">my world</div>
             <div class="line-9">❤️</div>
         </div>
+
+        <!-- BIG MESSAGE APPEARS WHEN PUZZLE IS SOLVED -->
+
+        <h2 class="love-you-reveal">
+            I LOVE YOU, ENUYE ❤️
+        </h2>
 
     </div>
 
