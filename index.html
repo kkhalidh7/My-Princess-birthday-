@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,7 +91,7 @@ body {
     transform: translateY(-5%);
 }
 
-/* PHOTO */
+/* MAIN PHOTO */
 
 .photo-frame {
     width: 100%;
@@ -128,6 +129,29 @@ img {
     max-height: 450px;
     object-fit: contain;
     display: block;
+}
+
+/* FOUR-PHOTO GALLERY */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.photo-gallery img {
+    width: 100%;
+    height: 170px;
+    max-height: none;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #66fcf1;
+    transition: transform .3s ease;
+}
+
+.photo-gallery img:hover {
+    transform: scale(1.03);
 }
 
 .cutting-cake img {
@@ -647,6 +671,10 @@ p {
 
     .container { padding: 18px; }
 
+    .photo-gallery img {
+        height: 130px;
+    }
+
     .puzzle-board {
         width: min(240px,100%);
         height: auto;
@@ -699,6 +727,25 @@ p {
     <!-- MAIN PHOTO -->
     <div class="photo-frame" id="photoFrame">
         <img id="mainPhoto" src="" alt="Enuye">
+    </div>
+
+    <!-- FOUR-PHOTO GALLERY -->
+    <div class="photo-gallery">
+        <img src="20261201_130046~2.jpg"
+             alt="Enuye photo 1"
+             onerror="this.style.display='none'">
+
+        <img src="enuye1.jpg"
+             alt="Enuye photo 2"
+             onerror="this.style.display='none'">
+
+        <img src="enuye2.jpg"
+             alt="Enuye photo 3"
+             onerror="this.style.display='none'">
+
+        <img src="enuye3.jpg"
+             alt="Enuye photo 4"
+             onerror="this.style.display='none'">
     </div>
 
     <!-- BIRTHDAY SECTION -->
@@ -978,30 +1025,71 @@ const boardState = [0,1,2,3,4,5,6,7,8];
 const winningState = [0,1,2,3,4,5,6,7,8];
 
 
-/* LOAD THE UPLOADED PHOTO */
+/* FOUR PHOTO FILES */
+
+const photos = [
+    "20261201_130046~2.jpg",
+    "enuye1.jpg",
+    "enuye2.jpg",
+    "enuye3.jpg"
+];
+
+
+/* LOAD A RANDOM AVAILABLE PHOTO */
 
 function loadValidPhoto() {
 
-    selectedPhoto = "20261201_130046~2.jpg";
+    const shuffledPhotos = [...photos];
 
-    const imgTest = new Image();
+    // Shuffle the photo list
+    for (let i = shuffledPhotos.length - 1; i > 0; i--) {
 
-    imgTest.onload = function() {
+        const j = Math.floor(Math.random() * (i + 1));
 
-        document.getElementById("mainPhoto").src = selectedPhoto;
+        [shuffledPhotos[i], shuffledPhotos[j]] =
+        [shuffledPhotos[j], shuffledPhotos[i]];
 
-        shufflePuzzle();
+    }
 
-    };
+    let photoIndex = 0;
 
-    imgTest.onerror = function() {
+    function tryNextPhoto() {
 
-        document.getElementById("puzzleTitle").textContent =
-            "Photo not found. Please check the image filename.";
+        if (photoIndex >= shuffledPhotos.length) {
 
-    };
+            document.getElementById("puzzleTitle").textContent =
+                "Photos not found. Please check your image filenames.";
 
-    imgTest.src = selectedPhoto;
+            return;
+
+        }
+
+        const candidate = shuffledPhotos[photoIndex];
+        const imgTest = new Image();
+
+        imgTest.onload = function() {
+
+            selectedPhoto = candidate;
+
+            document.getElementById("mainPhoto").src =
+                selectedPhoto;
+
+            shufflePuzzle();
+
+        };
+
+        imgTest.onerror = function() {
+
+            photoIndex++;
+            tryNextPhoto();
+
+        };
+
+        imgTest.src = candidate;
+
+    }
+
+    tryNextPhoto();
 
 }
 
@@ -1087,6 +1175,8 @@ function moveTile(position) {
 
 function shufflePuzzle() {
 
+    if (!selectedPhoto) return;
+
     isPuzzleSolved = false;
     confettiPlayed = false;
 
@@ -1106,7 +1196,8 @@ function shufflePuzzle() {
     puzzleSection.style.transform = "scale(1)";
     puzzleSection.style.pointerEvents = "auto";
 
-    puzzleSection.querySelector(".puzzle-btn").style.display = "inline-block";
+    puzzleSection.querySelector(".puzzle-btn").style.display =
+        "inline-block";
 
     document.getElementById("puzzleTitle").textContent =
         "A beautiful moment, waiting to be whole. 🌸";
