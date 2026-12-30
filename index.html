@@ -397,6 +397,33 @@ img {
     font-style: italic;
 }
 
+/* NEW: PUZZLE REFERENCE PHOTO */
+
+.puzzle-reference {
+    margin: 15px auto;
+    padding: 10px;
+    max-width: 260px;
+    background: rgba(11,12,16,.7);
+    border: 1px solid #66fcf1;
+    border-radius: 12px;
+}
+
+.puzzle-reference p {
+    color: #66fcf1;
+    font-size: .85em;
+    margin: 0 0 8px;
+}
+
+.puzzle-reference img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    max-height: none;
+    object-fit: fill;
+    border-radius: 8px;
+    background: #0b0c10;
+}
+
 .puzzle-board {
     display: grid;
     grid-template-columns: repeat(3,1fr);
@@ -682,6 +709,14 @@ p {
 
     .puzzle-tile { background-size: 240px 240px; }
 
+    .puzzle-reference {
+        max-width: 240px;
+    }
+
+    .puzzle-reference img {
+        height: 210px;
+    }
+
     .heart-shape-text { font-size: 1.05em; }
 
     .line-1 { padding: 0 65px; }
@@ -832,6 +867,15 @@ p {
 
         <div class="puzzle-title" id="puzzleTitle">
             A beautiful moment, waiting to be whole. 🌸
+        </div>
+
+        <!-- REFERENCE PHOTO: SAME PHOTO USED IN THE PUZZLE -->
+        <div class="puzzle-reference">
+            <p>✨ Complete this picture ✨</p>
+
+            <img id="puzzleReferenceImage"
+                 src=""
+                 alt="Picture to complete">
         </div>
 
         <div class="puzzle-board" id="puzzleBoard"></div>
@@ -1040,7 +1084,6 @@ function loadValidPhoto() {
 
     const shuffledPhotos = [...photos];
 
-    // Shuffle the photo list
     for (let i = shuffledPhotos.length - 1; i > 0; i--) {
 
         const j = Math.floor(Math.random() * (i + 1));
@@ -1059,6 +1102,9 @@ function loadValidPhoto() {
             document.getElementById("puzzleTitle").textContent =
                 "Photos not found. Please check your image filenames.";
 
+            document.getElementById("puzzleReferenceImage").style.display =
+                "none";
+
             return;
 
         }
@@ -1070,9 +1116,20 @@ function loadValidPhoto() {
 
             selectedPhoto = candidate;
 
+            // Main photo
             document.getElementById("mainPhoto").src =
                 selectedPhoto;
 
+            // Reference photo above the puzzle
+            // This is exactly the same file used by the puzzle tiles
+            document.getElementById("puzzleReferenceImage").src =
+                selectedPhoto;
+
+            // Show the reference image
+            document.getElementById("puzzleReferenceImage").style.display =
+                "block";
+
+            // Start the puzzle
             shufflePuzzle();
 
         };
@@ -1200,6 +1257,13 @@ function shufflePuzzle() {
 
     document.getElementById("puzzleTitle").textContent =
         "A beautiful moment, waiting to be whole. 🌸";
+
+    // Keep the reference photo visible after every shuffle
+    document.getElementById("puzzleReferenceImage").src =
+        selectedPhoto;
+
+    document.getElementById("puzzleReferenceImage").style.display =
+        "block";
 
     boardState.splice(0,boardState.length,...winningState);
 
