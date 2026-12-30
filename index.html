@@ -90,80 +90,6 @@ body {
     transform: translateY(-5%);
 }
 
-/* MAIN PHOTO */
-
-.photo-frame {
-    width: 100%;
-    max-height: 450px;
-    overflow: hidden;
-    border-radius: 10px;
-    border: 2px solid #66fcf1;
-    position: relative;
-    background: #0b0c10;
-    transition: opacity 1.5s ease, transform 1.5s ease;
-}
-
-.photo-frame.cinematic-fade {
-    opacity: 0;
-    transform: scale(.95);
-}
-
-.photo-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle,rgba(255,64,129,.4),rgba(11,12,16,.95) 80%);
-    opacity: 0;
-    transition: opacity 1.5s ease;
-    pointer-events: none;
-}
-
-.photo-frame.cinematic-fade::after {
-    opacity: 1;
-}
-
-img {
-    width: 100%;
-    height: auto;
-    max-height: 450px;
-    object-fit: contain;
-    display: block;
-}
-
-/* FOUR-PHOTO GALLERY */
-
-.photo-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 18px 0;
-}
-
-.photo-gallery img {
-    width: 100%;
-    height: 170px;
-    max-height: none;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid #66fcf1;
-    transition: transform .3s ease;
-}
-
-.photo-gallery img:hover {
-    transform: scale(1.03);
-}
-
-.cutting-cake img {
-    animation: cutCakeAnim 1.5s infinite ease-in-out;
-}
-
-@keyframes cutCakeAnim {
-    0%,100% { transform: scale(1) rotate(0); }
-    25% { transform: scale(1.03) rotate(-1deg); }
-    50% { transform: scale(1.05); filter: brightness(1.2); }
-    75% { transform: scale(1.03) rotate(1deg); }
-}
-
 /* BIRTHDAY GREETING */
 
 #aysel-greeting {
@@ -397,7 +323,7 @@ img {
     font-style: italic;
 }
 
-/* NEW: PUZZLE REFERENCE PHOTO */
+/* ONE PHOTO REFERENCE */
 
 .puzzle-reference {
     margin: 15px auto;
@@ -475,11 +401,12 @@ img {
     background: transparent;
     color: #66fcf1;
     border: 1px solid #66fcf1;
-    padding: 6px 15px;
-    font-size: .85em;
+    padding: 8px 18px;
+    font-size: .9em;
     font-family: Georgia,serif;
-    border-radius: 15px;
+    border-radius: 20px;
     cursor: pointer;
+    margin-top: 10px;
 }
 
 .puzzle-btn:hover {
@@ -528,9 +455,10 @@ img {
 .line-8 { padding: 0 65px; }
 .line-9 { padding: 0 100px; }
 
-/* BIG LOVE MESSAGE */
+/* BIG FINAL LOVE MESSAGE */
 
 .love-you-reveal {
+    display: none;
     margin: 30px auto 5px;
     font-family: 'Dancing Script', cursive;
     font-size: clamp(2.5rem, 9vw, 4.5rem);
@@ -697,10 +625,6 @@ p {
 
     .container { padding: 18px; }
 
-    .photo-gallery img {
-        height: 130px;
-    }
-
     .puzzle-board {
         width: min(240px,100%);
         height: auto;
@@ -741,7 +665,7 @@ p {
 }
 
 @media(prefers-reduced-motion:reduce) {
-    .heart,.confetti-heart,.cutting-cake img,.flame {
+    .heart,.confetti-heart,.flame {
         animation-duration: .01ms !important;
     }
 }
@@ -758,31 +682,8 @@ p {
         Happy Birthday, My Love! ❤️
     </div>
 
-    <!-- MAIN PHOTO -->
-    <div class="photo-frame" id="photoFrame">
-        <img id="mainPhoto" src="" alt="Enuye">
-    </div>
-
-    <!-- FOUR-PHOTO GALLERY -->
-    <div class="photo-gallery">
-        <img src="20261201_130046~2.jpg"
-             alt="Enuye photo 1"
-             onerror="this.style.display='none'">
-
-        <img src="enuye1.jpg"
-             alt="Enuye photo 2"
-             onerror="this.style.display='none'">
-
-        <img src="enuye2.jpg"
-             alt="Enuye photo 3"
-             onerror="this.style.display='none'">
-
-        <img src="enuye3.jpg"
-             alt="Enuye photo 4"
-             onerror="this.style.display='none'">
-    </div>
-
     <!-- BIRTHDAY SECTION -->
+
     <div class="bday-card hidden" id="birthdaySection">
 
         <h2 style="color:#ffb3c1;font-family:'Dancing Script',cursive;font-size:2em;">
@@ -862,14 +763,14 @@ p {
         </div>
     </div>
 
-    <!-- PUZZLE -->
+    <!-- ONE-BY-ONE PUZZLE -->
+
     <div class="puzzle-section" id="puzzleSection">
 
         <div class="puzzle-title" id="puzzleTitle">
             A beautiful moment, waiting to be whole. 🌸
         </div>
 
-        <!-- REFERENCE PHOTO: SAME PHOTO USED IN THE PUZZLE -->
         <div class="puzzle-reference">
             <p>✨ Complete this picture ✨</p>
 
@@ -886,7 +787,8 @@ p {
 
     </div>
 
-    <!-- MESSAGE AFTER SOLVING -->
+    <!-- MESSAGE AFTER EACH SOLVED PICTURE -->
+
     <div id="puzzleMessage">
 
         <div class="heart-shape-text">
@@ -901,13 +803,24 @@ p {
             <div class="line-9">❤️</div>
         </div>
 
-        <h2 class="love-you-reveal">
+        <!-- ONLY SHOWN AFTER THE FINAL PUZZLE -->
+
+        <h2 class="love-you-reveal" id="loveYouReveal">
             I LOVE YOU, ENUYE ❤️
         </h2>
+
+        <!-- NEXT PICTURE BUTTON -->
+
+        <button class="reveal-btn hidden"
+                id="nextPhotoBtn"
+                onclick="unlockNextPhoto()">
+            Unlock the Next Picture ❤️
+        </button>
 
     </div>
 
     <!-- COUNTDOWN -->
+
     <div class="heart-countdown" id="countdownSection">
 
         <div class="countdown-inner">
@@ -925,6 +838,7 @@ p {
     </div>
 
     <!-- LOVE LETTER -->
+
     <button class="reveal-btn" id="revealBtn" onclick="revealMessage()">
         Tap to Open My Heart ✨
     </button>
@@ -1058,17 +972,7 @@ wishForm.addEventListener("submit", async function(e) {
 });
 
 
-/* PUZZLE */
-
-let selectedPhoto = "";
-let isPuzzleSolved = false;
-let confettiPlayed = false;
-
-const boardState = [0,1,2,3,4,5,6,7,8];
-const winningState = [0,1,2,3,4,5,6,7,8];
-
-
-/* FOUR PHOTO FILES */
+/* PUZZLE PHOTO ORDER */
 
 const photos = [
     "20261201_130046~2.jpg",
@@ -1077,75 +981,59 @@ const photos = [
     "enuye3.jpg"
 ];
 
+let currentPhotoIndex = 0;
+let selectedPhoto = "";
+let isPuzzleSolved = false;
+let confettiPlayed = false;
 
-/* LOAD A RANDOM AVAILABLE PHOTO */
+const boardState = [0,1,2,3,4,5,6,7,8];
+const winningState = [0,1,2,3,4,5,6,7,8];
 
-function loadValidPhoto() {
 
-    const shuffledPhotos = [...photos];
+/* LOAD CURRENT PHOTO ONLY */
 
-    for (let i = shuffledPhotos.length - 1; i > 0; i--) {
+function loadCurrentPhoto() {
 
-        const j = Math.floor(Math.random() * (i + 1));
+    if (currentPhotoIndex >= photos.length) return;
 
-        [shuffledPhotos[i], shuffledPhotos[j]] =
-        [shuffledPhotos[j], shuffledPhotos[i]];
+    const candidate = photos[currentPhotoIndex];
+    const imgTest = new Image();
 
-    }
+    imgTest.onload = function() {
 
-    let photoIndex = 0;
+        selectedPhoto = candidate;
 
-    function tryNextPhoto() {
+        document.getElementById("puzzleReferenceImage").src =
+            selectedPhoto;
 
-        if (photoIndex >= shuffledPhotos.length) {
+        document.getElementById("puzzleReferenceImage").style.display =
+            "block";
 
-            document.getElementById("puzzleTitle").textContent =
-                "Photos not found. Please check your image filenames.";
+        document.getElementById("puzzleTitle").textContent =
+            `Picture ${currentPhotoIndex + 1} of ${photos.length} 🌸`;
 
-            document.getElementById("puzzleReferenceImage").style.display =
-                "none";
+        document.getElementById("puzzleMessage").classList.remove("show-win");
 
-            return;
+        document.getElementById("nextPhotoBtn").classList.add("hidden");
 
-        }
+        document.getElementById("loveYouReveal").style.display =
+            "none";
 
-        const candidate = shuffledPhotos[photoIndex];
-        const imgTest = new Image();
+        shufflePuzzle();
 
-        imgTest.onload = function() {
+    };
 
-            selectedPhoto = candidate;
+    imgTest.onerror = function() {
 
-            // Main photo
-            document.getElementById("mainPhoto").src =
-                selectedPhoto;
+        document.getElementById("puzzleTitle").textContent =
+            `Could not find ${candidate}. Please check the image filename.`;
 
-            // Reference photo above the puzzle
-            // This is exactly the same file used by the puzzle tiles
-            document.getElementById("puzzleReferenceImage").src =
-                selectedPhoto;
+        document.getElementById("puzzleReferenceImage").style.display =
+            "none";
 
-            // Show the reference image
-            document.getElementById("puzzleReferenceImage").style.display =
-                "block";
+    };
 
-            // Start the puzzle
-            shufflePuzzle();
-
-        };
-
-        imgTest.onerror = function() {
-
-            photoIndex++;
-            tryNextPhoto();
-
-        };
-
-        imgTest.src = candidate;
-
-    }
-
-    tryNextPhoto();
+    imgTest.src = candidate;
 
 }
 
@@ -1174,7 +1062,9 @@ function initPuzzle() {
             const row = Math.floor(tileIndex/3);
             const col = tileIndex%3;
 
-            tile.style.backgroundImage = `url("${selectedPhoto}")`;
+            tile.style.backgroundImage =
+                `url("${selectedPhoto}")`;
+
             tile.style.backgroundSize = "240px 240px";
 
             tile.style.backgroundPosition =
@@ -1238,13 +1128,11 @@ function shufflePuzzle() {
 
     const message = document.getElementById("puzzleMessage");
     const board = document.getElementById("puzzleBoard");
-    const photoFrame = document.getElementById("photoFrame");
     const puzzleSection = document.getElementById("puzzleSection");
 
     message.classList.remove("show-win");
-    board.classList.remove("solved-seamless");
 
-    photoFrame.classList.remove("cinematic-fade","cutting-cake");
+    board.classList.remove("solved-seamless");
 
     puzzleSection.classList.remove("fade-out");
 
@@ -1255,10 +1143,11 @@ function shufflePuzzle() {
     puzzleSection.querySelector(".puzzle-btn").style.display =
         "inline-block";
 
-    document.getElementById("puzzleTitle").textContent =
-        "A beautiful moment, waiting to be whole. 🌸";
+    document.getElementById("nextPhotoBtn").classList.add("hidden");
 
-    // Keep the reference photo visible after every shuffle
+    document.getElementById("loveYouReveal").style.display =
+        "none";
+
     document.getElementById("puzzleReferenceImage").src =
         selectedPhoto;
 
@@ -1266,6 +1155,8 @@ function shufflePuzzle() {
         "block";
 
     boardState.splice(0,boardState.length,...winningState);
+
+    // Shuffle using legal moves so the puzzle is always solvable.
 
     for (let i=0;i<100;i++) {
 
@@ -1349,12 +1240,15 @@ function checkWin() {
 
     const board = document.getElementById("puzzleBoard");
     const puzzleSection = document.getElementById("puzzleSection");
-    const photoFrame = document.getElementById("photoFrame");
     const message = document.getElementById("puzzleMessage");
+
+    const nextButton = document.getElementById("nextPhotoBtn");
+    const loveReveal = document.getElementById("loveYouReveal");
 
     board.classList.add("solved-seamless");
 
-    puzzleSection.querySelector(".puzzle-btn").style.display = "none";
+    puzzleSection.querySelector(".puzzle-btn").style.display =
+        "none";
 
     if (!confettiPlayed) {
 
@@ -1363,9 +1257,28 @@ function checkWin() {
 
     }
 
+    const isFinalPicture =
+        currentPhotoIndex === photos.length - 1;
+
+    if (isFinalPicture) {
+
+        loveReveal.style.display = "block";
+
+        nextButton.classList.add("hidden");
+
+    } else {
+
+        loveReveal.style.display = "none";
+
+        nextButton.textContent =
+            "Unlock the Next Picture ❤️";
+
+        nextButton.classList.remove("hidden");
+
+    }
+
     setTimeout(() => {
 
-        photoFrame.classList.add("cinematic-fade");
         puzzleSection.classList.add("fade-out");
 
         setTimeout(() => {
@@ -1377,16 +1290,55 @@ function checkWin() {
                 block:"center"
             });
 
-        },1200);
+        },1000);
 
-    },3000);
+    },1500);
 
 }
 
 
-/* START PUZZLE */
+/* UNLOCK NEXT PHOTO */
 
-loadValidPhoto();
+function unlockNextPhoto() {
+
+    if (!isPuzzleSolved) return;
+
+    if (currentPhotoIndex >= photos.length - 1) return;
+
+    currentPhotoIndex++;
+
+    const message = document.getElementById("puzzleMessage");
+    const puzzleSection = document.getElementById("puzzleSection");
+
+    message.classList.remove("show-win");
+
+    puzzleSection.classList.remove("fade-out");
+
+    puzzleSection.style.opacity = "1";
+    puzzleSection.style.transform = "scale(1)";
+    puzzleSection.style.pointerEvents = "auto";
+
+    document.getElementById("nextPhotoBtn").classList.add("hidden");
+
+    document.getElementById("loveYouReveal").style.display =
+        "none";
+
+    document.getElementById("puzzleReferenceImage").style.display =
+        "block";
+
+    loadCurrentPhoto();
+
+    puzzleSection.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+
+}
+
+
+/* START FIRST PHOTO */
+
+loadCurrentPhoto();
 
 
 /* FLOATING HEARTS */
